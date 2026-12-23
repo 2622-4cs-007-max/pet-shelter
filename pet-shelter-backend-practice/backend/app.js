@@ -1,21 +1,17 @@
+
 import express from "express";
 import cors from "cors";
 import petsRoutes from "./routes/pets.js";
 
 const app = express();
 
-const allowedOrigins = process.env.FRONTEND_URL
-  ? process.env.FRONTEND_URL.split(",").map((url) => url.trim())
-  : ["http://localhost:5173"];
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://pet-shelter-rho.vercel.app"
+];
 
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow tools such as Thunder Client that do not send an Origin header.
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error("Not allowed by CORS"));
-  }
+  origin: allowedOrigins
 }));
 
 app.use(express.json());
