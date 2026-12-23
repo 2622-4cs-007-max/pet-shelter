@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api/pets";
-
+const API = "https://pet-shelter-pet-shelter-backend-pra-eta.vercel.app/api/pets";
 function App() {
   const [pets, setPets] = useState([]);
   const [stats, setStats] = useState({
